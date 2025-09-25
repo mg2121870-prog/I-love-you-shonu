@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You Shonu 💗</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: 'Pacifico', cursive;
+      overflow: hidden;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-align: center;
+      animation: heartbeat 1s infinite;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff77ff, 0 0 30px #ff77ff, 0 0 40px #ff77ff;
+      z-index: 10;
+      position: relative;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) scale(1); opacity: 1; }
+      100% { transform: translateY(110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    /* Clicked hearts */
+    .clicked-heart {
+      position: absolute;
+      font-size: 2em;
+      animation: pop 1s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>I love you so much Shonu 💗🎀✨🫶🏻</h1>
+
+  <!-- Falling hearts -->
+  <div class="heart" style="left:10%; animation-duration:5s;">💖</div>
+  <div class="heart" style="left:30%; animation-duration:7s;">💞</div>
+  <div class="heart" style="left:50%; animation-duration:6s;">❤️</div>
+  <div class="heart" style="left:70%; animation-duration:8s;">💘</div>
+  <div class="heart" style="left:90%; animation-duration:5.5s;">💗</div>
+
+  <!-- Sparkles -->
+  <div class="sparkle" style="top:20%; left:15%;"></div>
+  <div class="sparkle" style="top:50%; left:60%;"></div>
+  <div class="sparkle" style="top:80%; left:40%;"></div>
+
+  <!-- Optional background music -->
+  <audio id="loveSound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+  <script>
+    // Click to create hearts
+    document.body.addEventListener('click', function(e) {
+      const heart = document.createElement('div');
+      heart.className = 'clicked-heart';
+      heart.style.left = e.clientX - 15 + 'px';
+      heart.style.top = e.clientY - 15 + 'px';
+      heart.textContent = '💖';
+      document.body.appendChild(heart);
+
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
